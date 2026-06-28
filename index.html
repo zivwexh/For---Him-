@@ -2,32 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>For Ekkuzzz 💗</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+        }
         body {
             background: #faf5f0;
             background-image:
                 radial-gradient(circle at 20% 50%, rgba(214,109,146,0.08) 0%, transparent 50%),
                 radial-gradient(circle at 80% 80%, rgba(233,156,182,0.1) 0%, transparent 50%);
-            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             font-family: 'Georgia', serif;
-            padding: 20px;
             flex-direction: column;
-            overflow: hidden;
         }
         .envelope-wrapper {
             position: relative;
-            margin-bottom: 30px;
             padding: 25px;
             border: 4px dashed #e085a3;
             border-radius: 15px;
             background: rgba(255,255,255,0.4);
             box-shadow: 0 0 25px rgba(214,109,146,0.3);
+            width: 90%;
+            max-width: 350px;
         }
         
         /* WHITE HEARTS CHUTTUM */
@@ -73,13 +77,29 @@
             50% { transform: translateY(-8px) rotate(10deg); }
         }
         
-        .envelope { position: relative; width: 280px; height: 170px; margin: 0 auto; }
+        .envelope { position: relative; width: 100%; height: 170px; margin: 0 auto; }
+        
+        /* LETTER AKATH FULL MARANJIRIKKUNU */
         .letter {
-            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
-            width: 85%; height: 140px; background: white; border-radius: 4px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.25); padding: 10px 8px;
-            text-align: center; color: #333; font-size: 0.48rem; line-height: 1.15;
-            transition: all 0.6s ease; z-index: 4; overflow-y: auto; border: 3px solid #d66d92;
+            position: absolute; 
+            top: 70px;
+            left: 50%; 
+            transform: translateX(-50%);
+            width: 85%; 
+            height: 100px;
+            background: white; 
+            border-radius: 4px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25); 
+            padding: 10px 8px;
+            text-align: center; 
+            color: #333; 
+            font-size: 0.5rem; 
+            line-height: 1.15;
+            transition: all 0.6s ease; 
+            z-index: 2;
+            overflow-y: auto; 
+            border: 3px solid #d66d92;
+            opacity: 0;
         }
         .letter h3 { color: #d66d92; margin-bottom: 4px; font-size: 0.65rem; background: #ffe8f0; padding: 2px; border-radius: 2px; }
         .letter p { margin: 1px 0; font-style: italic; }
@@ -88,28 +108,34 @@
         .envelope-base {
             position: absolute; width: 100%; height: 100%; background-color: #f5f0e6;
             background-image: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 40 C20 35, 12 28, 12 22 C12 18, 15 15, 19 15 C21 15, 24 16, 25 17 C26 16, 29 15, 31 15 C35 15, 38 18, 38 22 C38 28, 30 35, 25 40 Z' fill='%23b91c1c'/%3E%3C/svg%3E");
-            background-size: 50px 50px; z-index: 2; border-radius: 0 0 6px 6px;
+            background-size: 50px 50px; z-index: 3; border-radius: 0 0 6px 6px;
             border: 3px solid #c96b8e; box-shadow: 0 8px 20px rgba(214,109,146,0.4);
         }
-        .flap-bottom { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-bottom: 85px solid #f2b8cc; z-index: 3; filter: drop-shadow(0 -2px 0 #d66d92); }
-        .flap-left { position: absolute; top: 0; left: 0; width: 0; height: 0; border-top: 85px solid transparent; border-bottom: 85px solid transparent; border-left: 140px solid #eda1b9; z-index: 3; filter: drop-shadow(2px 0 0 #d66d92); }
-        .flap-right { position: absolute; top: 0; right: 0; width: 0; height: 0; border-top: 85px solid transparent; border-bottom: 85px solid transparent; border-right: 140px solid #e085a3; z-index: 3; filter: drop-shadow(-2px 0 0 #d66d92); }
-        .flap-top { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 85px solid #c96b8e; transform-origin: top; transition: transform 0.5s ease; z-index: 10; filter: drop-shadow(0 -3px 0 #b55a7a) drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+        .flap-bottom { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 50% solid transparent; border-right: 50% solid transparent; border-bottom: 85px solid #f2b8cc; z-index: 4; filter: drop-shadow(0 -2px 0 #d66d92); }
+        .flap-left { position: absolute; top: 0; left: 0; width: 0; height: 0; border-top: 85px solid transparent; border-bottom: 85px solid transparent; border-left: 50% solid #eda1b9; z-index: 4; filter: drop-shadow(2px 0 0 #d66d92); }
+        .flap-right { position: absolute; top: 0; right: 0; width: 0; height: 0; border-top: 85px solid transparent; border-bottom: 85px solid transparent; border-right: 50% solid #e085a3; z-index: 4; filter: drop-shadow(-2px 0 0 #d66d92); }
+        .flap-top { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 50% solid transparent; border-right: 50% solid transparent; border-top: 85px solid #c96b8e; transform-origin: top; transition: transform 0.5s ease; z-index: 10; filter: drop-shadow(0 -3px 0 #b55a7a) drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
         
-        /* CENTRE HEART - VALUTH */
         .center-heart {
             position: absolute; top: 38px; left: 50%; transform: translate(-50%, -50%);
             font-size: 2.5rem; z-index: 11; transition: all 0.5s ease;
             filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)); line-height: 1;
         }
         
+        /* OPEN AAKUMBOL LETTER POKKI VARUM */
         .open .flap-top { transform: rotateX(180deg); z-index: 1; }
         .open .center-heart { transform: translate(-50%, -50%) rotateX(180deg) translateY(-50px); opacity: 0.3; z-index: 1; }
-        .open .letter { transform: translateX(-50%) translateY(-70px); height: 195px; z-index: 15; }
+        .open .letter { 
+            transform: translateX(-50%) translateY(-85px); 
+            height: 220px; 
+            z-index: 15; 
+            opacity: 1;
+            top: 15px;
+        }
         .open .envelope-base { z-index: 1; }
         
         .buttons { display: flex; gap: 15px; margin-top: 25px; z-index: 20; }
-        .btn { padding: 10px 30px; border: 2px solid #d66d92; background: white; color: #d66d92; border-radius: 4px; font-weight: bold; cursor: pointer; font-family: 'Georgia', serif; font-size: 0.9rem; transition: all 0.3s; }
+        .btn { padding: 12px 35px; border: 2px solid #d66d92; background: white; color: #d66d92; border-radius: 50px; font-weight: bold; cursor: pointer; font-family: 'Georgia', serif; font-size: 1rem; transition: all 0.3s; }
         .btn.open-btn { background: #d66d92; color: white; }
         .btn:active { transform: scale(0.95); }
         .flying-heart { position: fixed; font-size: 1.3rem; animation: flyUp 3s ease-out forwards; pointer-events: none; z-index: 999; }
@@ -118,7 +144,6 @@
 </head>
 <body>
     <div class="envelope-wrapper" id="envelope">
-        <!-- WHITE HEARTS CHUTTUM -->
         <div class="corner-hearts">
             <span>🤍</span>
             <span>🤍</span>
@@ -146,7 +171,6 @@
             <div class="flap-left"></div>
             <div class="flap-right"></div>
             <div class="flap-top"></div>
-            <!-- CENTRE HEART VALUTH -->
             <div class="center-heart">💗</div>
         </div>
     </div>
